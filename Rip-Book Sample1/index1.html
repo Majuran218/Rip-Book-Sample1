@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .form-group {
+            flex: 1 0 300px;
+            padding: 0 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            flex: 1 0 100%;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 15px;
+        }
+        
+        label.required:after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .phone-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .country-code-select {
+            flex: 0 0 120px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .country-code-select select {
+            padding-left: 40px;
+        }
+        
+        .phone-input {
+            flex: 1;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .radio-option input {
+            width: auto;
+        }
+        
+        .validation-message {
+            font-size: 14px;
+            margin-top: 5px;
+            min-height: 20px;
+        }
+        
+        .validation-message.valid {
+            color: #2ecc71;
+        }
+        
+        .validation-message.invalid {
+            color: #e74c3c;
+        }
+        
+        .password-strength {
+            height: 5px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+        
+        .strength-weak {
+            background-color: #e74c3c;
+            width: 25%;
+        }
+        
+        .strength-fair {
+            background-color: #f39c12;
+            width: 50%;
+        }
+        
+        .strength-good {
+            background-color: #3498db;
+            width: 75%;
+        }
+        
+        .strength-strong {
+            background-color: #2ecc71;
+            width: 100%;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .login-link a {
+            color: #2575fc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .form-group {
+                flex: 1 0 100%;
+            }
+            
+            .phone-container {
+                flex-direction: column;
+            }
+            
+            .country-code-select {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Create Your Account</h1>
+            <p>Join our community by filling out the registration form below</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="registrationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName" class="required">Full Name</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="validation-message" id="fullNameValidation"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Gender</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="male">
+                                <span>Male</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="female">
+                                <span>Female</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="other">
+                                <span>Other</span>
+                            </label>
+                        </div>
+                        <div class="validation-message" id="genderValidation"></div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob" class="required">Date of Birth</label>
+                        <div class="input-with-icon">
+                            <input type="date" id="dob" name="dob">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="validation-message" id="dobValidation"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="required">Phone Number</label>
+                        <div class="phone-container">
+                            <div class="country-code-select">
+                                <select id="countryCode" name="countryCode">
+                                    <!-- Country codes will be populated by JavaScript -->
+                                </select>
+                            </div>
+                            <div class="phone-input input-with-icon">
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                        </div>
+                        <div class="validation-message" id="phoneValidation"></div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <div class="input-with-icon">
+                            <input type="email" id="email" name="email" placeholder="Enter your email address">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="validation-message" id="emailValidation"></div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password" class="required">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="password" name="password" placeholder="Create a password">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                        </div>
+                        <div class="validation-message" id="passwordValidation"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword" class="required">Confirm Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="validation-message" id="confirmPasswordValidation"></div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Create Account</button>
+                
+                <div class="login-link">
+                    Already have an account? <a href="#">Log In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Country data with country code, name, and flag
+        const countries = [
+            { code: '+1', name: 'United States', flag: 'us' },
+            { code: '+44', name: 'United Kingdom', flag: 'gb' },
+            { code: '+91', name: 'India', flag: 'in' },
+            { code: '+61', name: 'Australia', flag: 'au' },
+            { code: '+49', name: 'Germany', flag: 'de' },
+            { code: '+33', name: 'France', flag: 'fr' },
+            { code: '+81', name: 'Japan', flag: 'jp' },
+            { code: '+86', name: 'China', flag: 'cn' },
+            { code: '+7', name: 'Russia', flag: 'ru' },
+            { code: '+55', name: 'Brazil', flag: 'br' },
+            { code: '+27', name: 'South Africa', flag: 'za' },
+            { code: '+34', name: 'Spain', flag: 'es' },
+            { code: '+39', name: 'Italy', flag: 'it' },
+            { code: '+82', name: 'South Korea', flag: 'kr' },
+            { code: '+52', name: 'Mexico', flag: 'mx' },
+            { code: '+20', name: 'Egypt', flag: 'eg' },
+            { code: '+90', name: 'Turkey', flag: 'tr' },
+            { code: '+31', name: 'Netherlands', flag: 'nl' },
+            { code: '+41', name: 'Switzerland', flag: 'ch' },
+            { code: '+46', name: 'Sweden', flag: 'se' }
+        ];
+
+        // Populate country code dropdown
+        function populateCountryCodes() {
+            const countryCodeSelect = document.getElementById('countryCode');
+            countries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.code;
+                option.textContent = `${country.name} (${country.code})`;
+                option.setAttribute('data-flag', country.flag);
+                countryCodeSelect.appendChild(option);
+            });
+            
+            // Set default to United States
+            countryCodeSelect.value = '+1';
+            updateFlagIcon();
+            
+            // Update flag when country changes
+            countryCodeSelect.addEventListener('change', updateFlagIcon);
+        }
+        
+        // Update flag icon based on selected country
+        function updateFlagIcon() {
+            const countryCodeSelect = document.getElementById('countryCode');
+            const selectedOption = countryCodeSelect.options[countryCodeSelect.selectedIndex];
+            const flagClass = selectedOption.getAttribute('data-flag');
+            
+            // Remove existing flag icon if present
+            const existingFlag = document.querySelector('.country-code-select .flag-icon');
+            if (existingFlag) {
+                existingFlag.remove();
+            }
+            
+            // Add new flag icon
+            const flagIcon = document.createElement('span');
+            flagIcon.className = `flag-icon flag-icon-${flagClass}`;
+            flagIcon.style.marginLeft = '10px';
+            countryCodeSelect.parentNode.insertBefore(flagIcon, countryCodeSelect);
+        }
+
+        // Form validation functions
+        function validateFullName() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const validationElement = document.getElementById('fullNameValidation');
+            
+            // Minimum and maximum length validation
+            if (fullName.length < 3) {
+                validationElement.textContent = 'Name must be at least 3 characters';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            if (fullName.length > 50) {
+                validationElement.textContent = 'Name must be less than 50 characters';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            // Character validation (only letters and spaces)
+            const nameRegex = /^[A-Za-z\s]+$/;
+            if (!nameRegex.test(fullName)) {
+                validationElement.textContent = 'Name can only contain letters and spaces';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            validationElement.textContent = '✓ Valid name';
+            validationElement.className = 'validation-message valid';
+            return true;
+        }
+        
+        function validateGender() {
+            const genderSelected = document.querySelector('input[name="gender"]:checked');
+            const validationElement = document.getElementById('genderValidation');
+            
+            if (!genderSelected) {
+                validationElement.textContent = 'Please select a gender';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            validationElement.textContent = '✓ Gender selected';
+            validationElement.className = 'validation-message valid';
+            return true;
+        }
+        
+        function validateDOB() {
+            const dob = document.getElementById('dob').value;
+            const validationElement = document.getElementById('dobValidation');
+            
+            if (!dob) {
+                validationElement.textContent = 'Please enter your date of birth';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            // Calculate age
+            const birthDate = new Date(dob);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            // Age validation (must be at least 13 years old)
+            if (age < 13) {
+                validationElement.textContent = 'You must be at least 13 years old';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            // Maximum age validation (150 years)
+            if (age > 150) {
+                validationElement.textContent = 'Please enter a valid date of birth';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            validationElement.textContent = `✓ Age: ${age} years`;
+            validationElement.className = 'validation-message valid';
+            return true;
+        }
+        
+        function validatePhone() {
+            const countryCode = document.getElementById('countryCode').value;
+            const phone = document.getElementById('phone').value.trim();
+            const validationElement = document.getElementById('phoneValidation');
+            
+            // Remove any non-digit characters from phone number
+            const phoneDigits = phone.replace(/\D/g, '');
+            
+            // Minimum and maximum length validation
+            if (phoneDigits.length < 9) {
+                validationElement.textContent = 'Phone number must be at least 9 characters';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            if (phoneDigits.length > 20) {
+                validationElement.textContent = 'Phone number must be at least 20 characters';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            // Character validation (must contain only numbers and optional +, -, (, ), spaces)
+            const phoneRegex = /^[\d\s+\-()]+$/;
+            if (!phoneRegex.test(phone)) {
+                validationElement.textContent = 'Phone number can only contain digits, spaces, +, -, (, )';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            validationElement.textContent = `✓ Valid phone number (${countryCode} ${phone})`;
+            validationElement.className = 'validation-message valid';
+            return true;
+        }
+        
+        function validateEmail() {
+            const email = document.getElementById('email').value.trim();
+            const validationElement = document.getElementById('emailValidation');
+            
+            if (!email) {
+                validationElement.textContent = 'Please enter your email address';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            // Email format validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                validationElement.textContent = 'Please enter a valid email address';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            // Maximum length validation
+            if (email.length > 100) {
+                validationElement.textContent = 'Email address is too long';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            validationElement.textContent = '✓ Valid email address';
+            validationElement.className = 'validation-message valid';
+            return true;
+        }
+        
+        function validatePassword() {
+            const password = document.getElementById('password').value;
+            const validationElement = document.getElementById('passwordValidation');
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            
+            // Minimum and maximum length validation
+            if (password.length < 8) {
+                validationElement.textContent = 'Password must be at least 8 characters long';
+                validationElement.className = 'validation-message invalid';
+                strengthBar.className = 'password-strength-bar';
+                return false;
+            }
+            
+            if (password.length > 30) {
+                validationElement.textContent = 'Password must be less than 30 characters';
+                validationElement.className = 'validation-message invalid';
+                strengthBar.className = 'password-strength-bar';
+                return false;
+            }
+            
+            // Character validation (must contain at least one uppercase, one lowercase, one digit, and one special character)
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasLowerCase = /[a-z]/.test(password);
+            const hasNumbers = /\d/.test(password);
+            const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+            
+            let strength = 0;
+            let message = '';
+            
+            if (hasUpperCase) strength++;
+            if (hasLowerCase) strength++;
+            if (hasNumbers) strength++;
+            if (hasSpecialChar) strength++;
+            
+            // Password strength assessment
+            if (strength === 4) {
+                strengthBar.className = 'password-strength-bar strength-strong';
+                message = '✓ Strong password';
+            } else if (strength === 3) {
+                strengthBar.className = 'password-strength-bar strength-good';
+                message = '✓ Good password';
+            } else if (strength === 2) {
+                strengthBar.className = 'password-strength-bar strength-fair';
+                message = 'Fair password - consider adding more character types';
+            } else {
+                strengthBar.className = 'password-strength-bar strength-weak';
+                validationElement.textContent = 'Password must include uppercase, lowercase, numbers, and special characters';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            validationElement.textContent = message;
+            validationElement.className = 'validation-message valid';
+            return true;
+        }
+        
+        function validateConfirmPassword() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const validationElement = document.getElementById('confirmPasswordValidation');
+            
+            if (confirmPassword !== password) {
+                validationElement.textContent = 'Passwords do not match';
+                validationElement.className = 'validation-message invalid';
+                return false;
+            }
+            
+            validationElement.textContent = '✓ Passwords match';
+            validationElement.className = 'validation-message valid';
+            return true;
+        }
+        
+        // Real-time validation as user types
+        function setupRealTimeValidation() {
+            document.getElementById('fullName').addEventListener('input', validateFullName);
+            document.querySelectorAll('input[name="gender"]').forEach(radio => {
+                radio.addEventListener('change', validateGender);
+            });
+            document.getElementById('dob').addEventListener('change', validateDOB);
+            document.getElementById('phone').addEventListener('input', validatePhone);
+            document.getElementById('email').addEventListener('input', validateEmail);
+            document.getElementById('password').addEventListener('input', function() {
+                validatePassword();
+                // Also validate confirm password when password changes
+                if (document.getElementById('confirmPassword').value) {
+                    validateConfirmPassword();
+                }
+            });
+            document.getElementById('confirmPassword').addEventListener('input', validateConfirmPassword);
+        }
+        
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Validate all fields
+            const isFullNameValid = validateFullName();
+            const isGenderValid = validateGender();
+            const isDOBValid = validateDOB();
+            const isPhoneValid = validatePhone();
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+            
+            // If all validations pass, submit the form
+            if (isFullNameValid && isGenderValid && isDOBValid && isPhoneValid && 
+                isEmailValid && isPasswordValid && isConfirmPasswordValid) {
+                
+                // Get form values
+                const formData = {
+                    fullName: document.getElementById('fullName').value.trim(),
+                    gender: document.querySelector('input[name="gender"]:checked').value,
+                    dob: document.getElementById('dob').value,
+                    countryCode: document.getElementById('countryCode').value,
+                    phone: document.getElementById('phone').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    password: document.getElementById('password').value
+                };
+                
+                // In a real application, you would send this data to a server
+                // For now, we'll just show a success message
+                alert('Registration Successful!\n\nYour account has been created successfully.');
+                console.log('Form data:', formData);
+                
+                // Reset form
+                document.getElementById('registrationForm').reset();
+                updateFlagIcon();
+                
+                // Clear validation messages
+                document.querySelectorAll('.validation-message').forEach(el => {
+                    el.textContent = '';
+                    el.className = 'validation-message';
+                });
+                
+                // Clear password strength bar
+                document.getElementById('passwordStrengthBar').className = 'password-strength-bar';
+            } else {
+                alert('Please fix the errors in the form before submitting.');
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            populateCountryCodes();
+            setupRealTimeValidation();
+            
+            // Set minimum date for date of birth (13 years ago)
+            const today = new Date();
+            const minDate = new Date(today.getFullYear() - 150, today.getMonth(), today.getDate());
+            const maxDate = new Date(today.getFullYear() - 13, today.getMonth(), today.getDate());
+            
+            document.getElementById('dob').min = minDate.toISOString().split('T')[0];
+            document.getElementById('dob').max = maxDate.toISOString().split('T')[0];
+            
+            // Set form submission handler
+            document.getElementById('registrationForm').addEventListener('submit', handleFormSubmit);
+        });
+    </script>
+</body>
+</html>
